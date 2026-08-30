@@ -46,7 +46,7 @@ mch-tanzania-analytics/
 | WHO Global Health Observatory | SDG 3 benchmarks | Open — [who.int/data/gho](https://www.who.int/data/gho) |
 | Tanzania NBS | Regional population & poverty indicators | Open — [nbs.go.tz](https://www.nbs.go.tz) |
 
-## ⚠️ Data Governance Note
+##  Data Governance Note
 
 **Raw DHS microdata is intentionally excluded from this repository.**
 DHS Program Terms of Use prohibit redistribution of individual-level data,
@@ -100,37 +100,6 @@ column wherever the source is missing, mirroring how `facility_delivery`
 was already handled. Re-run `01_data_cleaning.ipynb` if you have an older
 `ir_cleaned_individual.parquet` on disk.
 
-## Portfolio Site (GitHub Pages)
-
-`docs/index.html` is a static page showing the key charts and a link to the
-full PDF report — nothing but aggregated results, safe to publish. To turn
-this into a public link:
-
-1. Push this repo to GitHub (see below).
-2. In the repo, go to **Settings → Pages**.
-3. Under "Build and deployment", set **Source: Deploy from a branch**,
-   branch **main**, folder **/docs**. Save.
-4. GitHub will publish at `https://<your-username>.github.io/mch-tanzania-analytics/`
-   within a minute or two — that's the link for your portfolio.
-5. Open `docs/index.html` and replace the two
-   `REPLACE_WITH_YOUR_USERNAME` placeholders with your actual GitHub
-   username, then commit and push again.
-
-### Pushing to GitHub for the first time
-
-```bash
-cd mch-tanzania-analytics
-git init
-git add .
-git commit -m "Initial commit: MCH Tanzania analytics pipeline"
-git branch -M main
-git remote add origin https://github.com/<your-username>/mch-tanzania-analytics.git
-git push -u origin main
-```
-
-`.gitignore` already blocks `data/raw/`, individual-level parquet files, and
-`.venv/` — double-check `git status` before your first push shows nothing
-from those paths staged.
 
 ## Links
 

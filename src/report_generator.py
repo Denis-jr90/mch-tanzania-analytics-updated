@@ -1,11 +1,7 @@
 """
 Auto-generates a PDF report: for every analysis section, embeds the chart
 plus a narrative explaining, in plain scientific language, why the pattern
-looks the way it does — grounded in the actual computed statistics (p-value,
-effect size, CI, direction), not invented numbers.
-
-Only aggregated figures and summary statistics go into the PDF — never
-individual records — consistent with DHS Terms of Use.
+looks the way it does grounded in the actual computed statistics (p-value, effect size, CI, direction), not invented numbers.
 
 Usage:
     from src.report_generator import ReportBuilder
