@@ -1,0 +1,45 @@
+# ============================================================
+# DHS RAW MICRODATA — NEVER COMMIT. DHS Terms of Use prohibit
+# redistribution of individual-level data, directly or within
+# any tool/dashboard. Only aggregated, non-identifiable summary
+# statistics (data/processed/) may be committed.
+# ============================================================
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/README.md
+
+# Individual/row-level DHS-derived outputs are also NOT publishable —
+# only aggregated summaries in data/processed/ (e.g. region_summary.csv)
+# may be committed. See data_dictionary.md "Public?" column.
+data/processed/ir_cleaned_individual.parquet
+data/processed/*_individual.*
+data/processed/*_cleaned.parquet
+
+*.dta
+*.sav
+*.zip
+*.DAT
+*.dat
+*.MAP
+*.FRQ
+*.FRW
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.venv/
+.venv*/
+*.egg-info/
+
+# OS / editor junk
+.DS_Store
+.vscode/
+Thumbs.db
+
+# Power BI local cache
+*.pbix.bak
+
+# Environment secrets
+.env

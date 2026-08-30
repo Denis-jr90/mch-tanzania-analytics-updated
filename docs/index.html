@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCH Tanzania Analytics — TDHS 2022</title>
+<style>
+  :root {
+    --ink: #1b2430;
+    --muted: #5b6472;
+    --accent: #2a6f97;
+    --accent-dark: #1b4f6e;
+    --bg: #f7f9fb;
+    --card: #ffffff;
+    --border: #e3e8ee;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+    color: #fff;
+    padding: 56px 20px 48px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 10px; font-size: 1.9rem; }
+  header p { margin: 0; font-size: 1.05rem; color: #dbeaf2; max-width: 700px; margin: 0 auto; }
+  .badges { margin-top: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+  }
+  main { max-width: 1000px; margin: 0 auto; padding: 40px 20px 80px; }
+  section { margin-bottom: 56px; }
+  h2 {
+    font-size: 1.4rem;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+  .lede { color: var(--muted); max-width: 720px; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+  .btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-secondary { background: #fff; color: var(--accent-dark); border: 1px solid var(--border); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 22px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .card img { width: 100%; display: block; border-bottom: 1px solid var(--border); }
+  .card-body { padding: 16px 18px; }
+  .card-body h3 { margin: 0 0 6px; font-size: 1.02rem; }
+  .card-body p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+  }
+  .stat .num { font-size: 1.7rem; font-weight: 700; color: var(--accent-dark); }
+  .stat .lbl { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+  .governance {
+    background: #fff8ec;
+    border: 1px solid #f0dfb8;
+    border-radius: 12px;
+    padding: 20px 22px;
+  }
+  .governance h2 { border: none; margin-bottom: 10px; font-size: 1.15rem; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 30px 20px 50px;
+  }
+  footer a { color: var(--accent-dark); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Maternal &amp; Child Health Service Utilization in Tanzania</h1>
+  <p>A comparative and statistical analysis of the Tanzania Demographic and Health Survey 2022 (TDHS 2022, Phase 8) — regional disparities, urban/rural gaps, and the wealth gradient in ANC and delivery-care use.</p>
+  <div class="badges">
+    <span class="badge">TDHS 2022 · n = 15,254 women</span>
+    <span class="badge">Python · pandas · statsmodels</span>
+    <span class="badge">Power BI dashboard</span>
+    <span class="badge">Aggregate data only</span>
+  </div>
+</header>
+
+<main>
+
+  <section>
+    <h2>Overview</h2>
+    <p class="lede">
+      This project asks: what factors influence the use of maternal and child
+      health services in Tanzania, and where are the biggest regional gaps?
+      All numbers below are computed from individual-level DHS microdata but
+      published here only as region- or group-level aggregates, per DHS
+      Program Terms of Use.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="assets/Analytical_Report.pdf">📄 Full Analytical Report (PDF)</a>
+      <a class="btn btn-secondary" href="https://github.com/REPLACE_WITH_YOUR_USERNAME/mch-tanzania-analytics">💻 View source on GitHub</a>
+    </div>
+    <div class="stat-strip">
+      <div class="stat"><div class="num">83.2%</div><div class="lbl">National facility delivery rate</div></div>
+      <div class="stat"><div class="num">64.8%</div><div class="lbl">ANC4+ completion (among women with a recent birth)</div></div>
+      <div class="stat"><div class="num">31</div><div class="lbl">Regions compared (26 mainland + 5 Zanzibar)</div></div>
+      <div class="stat"><div class="num">p &lt; 0.001</div><div class="lbl">Regional disparity, statistically significant</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Regional patterns</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="assets/region_facility_delivery.png" alt="Facility delivery rate by region">
+        <div class="card-body">
+          <h3>Facility delivery by region</h3>
+          <p>Ranges from ~59% (Manyara) to 100% (Dar es Salaam, Iringa, Njombe) — a statistically significant gap (Cramer's V = 0.30).</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="assets/region_anc4plus.png" alt="ANC 4+ completion by region">
+        <div class="card-body">
+          <h3>ANC 4+ completion by region</h3>
+          <p>Antenatal care completion varies substantially by region, independent of the facility-delivery pattern above.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="assets/anc_vs_facility_delivery_relationship.png" alt="Relationship between ANC completion and facility delivery across regions">
+        <div class="card-body">
+          <h3>Do the two indicators move together?</h3>
+          <p>Regions strong on ANC tend to also be strong on facility delivery — consistent with shared structural drivers like facility access.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Urban / rural and wealth gaps</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="assets/urban_rural_facility_delivery.png" alt="Urban vs rural facility delivery">
+        <div class="card-body">
+          <h3>Urban vs rural: facility delivery</h3>
+          <p>The urban health advantage documented widely in DHS literature — access, transport cost, and outreach coverage all play a role.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="assets/wealth_gradient_facility_delivery.png" alt="Wealth gradient in facility delivery">
+        <div class="card-body">
+          <h3>Wealth gradient: facility delivery</h3>
+          <p>A monotonic rise from the poorest to richest quintile, tested formally with a Cochran-Armitage trend test.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="assets/wealth_gradient_anc4plus.png" alt="Wealth gradient in ANC completion">
+        <div class="card-body">
+          <h3>Wealth gradient: ANC 4+ completion</h3>
+          <p>The same wealth pattern appears in antenatal care, reinforcing that cost and access barriers affect the whole care pathway.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Power BI dashboard</h2>
+    <p class="lede">
+      An interactive Power BI dashboard covers the same indicators with
+      cross-filtering by region, residence, and wealth. Publishing to Power BI
+      Service requires a work/school account, so this portfolio version links
+      the exported PDF instead.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-secondary" href="https://github.com/REPLACE_WITH_YOUR_USERNAME/mch-tanzania-analytics/blob/main/dashboard/MCH_Tanzania_Dashboard.pdf">📊 Dashboard export (PDF)</a>
+    </div>
+  </section>
+
+  <section class="governance">
+    <h2>⚠️ Data governance</h2>
+    <p>
+      Raw DHS microdata is never published in this repository or on this
+      page — only region- and group-level aggregates (counts, percentages,
+      confidence intervals) computed from data accessed under a registered
+      DHS Program account, per DHS Program Terms of Use. No individual
+      survey response appears anywhere on this site or in the linked
+      GitHub repository.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  Built with Python, pandas, statsmodels, and Power BI · Source data:
+  <a href="https://dhsprogram.com">DHS Program</a>, TDHS 2022 (Phase 8) ·
+  <a href="https://github.com/REPLACE_WITH_YOUR_USERNAME/mch-tanzania-analytics">GitHub repository</a>
+</footer>
+
+</body>
+</html>
